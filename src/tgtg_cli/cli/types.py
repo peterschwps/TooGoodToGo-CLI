@@ -417,6 +417,11 @@ class CreateOrderResult(TypedDict):
     item_level_errors: list[Any]
 
 
+# /order/v8/{order_id}/abort
+class AbortOrderResult(TypedDict):
+    state: str
+
+
 # /order/v8/{order_id}/cancel
 class RatingInfo(TypedDict):
     is_rateable: bool
