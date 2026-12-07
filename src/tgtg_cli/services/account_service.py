@@ -1,4 +1,5 @@
 import string
+from typing import cast
 
 from rich import box
 from rich.table import Table
@@ -78,7 +79,7 @@ class AccountService:
 
         # Email verification code requested
         if "polling_id" in login_response:
-            polling_id = login_response["polling_id"]
+            polling_id = cast(str, login_response["polling_id"])
 
         # Unexpected response
         else:
