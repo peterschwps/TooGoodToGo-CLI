@@ -23,12 +23,10 @@ from tgtg_cli.utils.exceptions import SettingsError
 from tgtg_cli.utils.version import PACKAGE_NAME
 
 # Configure styles for help output
-rich_utils.STYLE_OPTION = "bold"
-rich_utils.STYLE_SWITCH = "bold"
-rich_utils.STYLE_USAGE = "bold"
-rich_utils.STYLE_USAGE_COMMAND = "bold"
-rich_utils.STYLE_HELPTEXT_FIRST_LINE = "bold blue"
-rich_utils.STYLE_OPTIONS_PANEL_BORDER = "dim"
+rich_utils.STYLE_OPTION = "bold"                    # ty: ignore[invalid-assignment]
+rich_utils.STYLE_SWITCH = "bold"                    # ty: ignore[invalid-assignment]
+rich_utils.STYLE_USAGE = "bold"                     # ty: ignore[invalid-assignment]
+rich_utils.STYLE_HELPTEXT_FIRST_LINE = "bold blue"  # ty: ignore[invalid-assignment]
 
 # Create Typer app
 app = typer.Typer(

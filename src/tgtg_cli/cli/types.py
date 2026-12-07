@@ -1,4 +1,4 @@
-from typing import Any, Literal, NotRequired, Required, TypedDict
+from typing import Any, Literal, NotRequired, TypedDict
 
 
 # ===== Adyen API Types =====
@@ -571,7 +571,7 @@ class PaymentResult(TypedDict):
 
 # /payment/v4/{payment_id}/additionalAuthorization
 class PaymentAdditionalAuthorizationResult(PaymentResult):
-    payload: Required[str]
+    payload: str  # ty: ignore[invalid-typed-dict-field]
 
 
 # /token/v1/refresh
