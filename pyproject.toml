@@ -90,6 +90,7 @@ dev = [
     "responses>=0.26.0",
     "ruff>=0.15.12",
     "ty>=0.0.34",
+    "types-requests>=2.33.0.20261030",
 ]
 docs = [
     "mkdocs-material[imaging]>=9.6",
