@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.10](https://github.com/peterschwps/TooGoodToGo-CLI/compare/v0.1.9...v0.1.10) (2026-12-08)
+
+
+### Documentation
+
+* remove emoji from documentation link ([765166e](https://github.com/peterschwps/TooGoodToGo-CLI/commit/765166e7ee84cd8d920fe3309631ec26f2ebbe3a))
+* remove tip regarding Bunq credit cards ([e261957](https://github.com/peterschwps/TooGoodToGo-CLI/commit/e261957b2c480a5747ece4f8a686a77532ce056f))
+
 ## [0.1.9](https://github.com/peterschwps/TooGoodToGo-CLI/compare/v0.1.8...v0.1.9) (2026-12-07)
 
 
