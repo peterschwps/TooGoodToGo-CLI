@@ -3,6 +3,7 @@ import json
 import re
 from collections.abc import Callable
 from time import sleep, time
+from typing import Any
 from uuid import uuid4
 
 import requests
@@ -255,7 +256,8 @@ class TGTG(BaseClient):
                             self.tokens = SessionTokens.from_api(tokens)
 
                             # Save new tokens to cache
-                            self._config.save_session(tokens=self.tokens)
+                            if self.tokens:
+                                self._config.save_session(tokens=self.tokens)
 
                         # Resend failed request
                         self._update_prepared_request(request)
@@ -692,7 +694,7 @@ class TGTG(BaseClient):
         Returns:
             DiscoverBucketResult: All items of the requested category.
         """
-        data = {
+        data: dict[str, Any] = {
             "origin": {
                 "latitude": latitude,
                 "longitude": longitude,

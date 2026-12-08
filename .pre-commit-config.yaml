@@ -3,14 +3,21 @@ default_language_version:
 
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.15.12
+    rev: v0.17.6
     hooks:
       - id: ruff
         name: Linting with ruff
         args: [--fix]
 
+  - repo: https://github.com/astral-sh/ty-pre-commit
+    rev: v1.2.0
+    hooks:
+      - id: ty
+        name: Type checking with ty
+        args: [--isolated]
+
   - repo: https://github.com/pre-commit/pre-commit-hooks
-    rev: v5.0.0
+    rev: v6.0.0
     hooks:
       - id: trailing-whitespace
         name: Trim trailing whitespace
@@ -29,7 +36,7 @@ repos:
         name: Check for merge conflicts
 
   - repo: https://github.com/compilerla/conventional-pre-commit
-    rev: v3.6.0
+    rev: v4.5.0
     hooks:
       - id: conventional-pre-commit
         name: Check for Conventional Commits

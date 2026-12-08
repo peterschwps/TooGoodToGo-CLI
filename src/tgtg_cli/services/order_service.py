@@ -17,8 +17,6 @@ from tgtg_cli.cli import console
 from tgtg_cli.cli.config import Config
 from tgtg_cli.cli.types import (
     Error,
-    OrderStatusResult,
-    ReservedOrder,
     ThreeDS2FingerprintResultAction,
     ThreeDS2FingerprintResultCompleted,
 )
@@ -536,7 +534,7 @@ class OrderService:
                 f"Failed to create order (state: {order['state']})"
             )
 
-        order = cast(ReservedOrder, order["order"])
+        order = order["order"]
         self._order_details = OrderDetails(
             id=order["id"],
             quantity=order["order_line"]["quantity"],
@@ -980,6 +978,4 @@ class OrderService:
                     f"Unable to retrieve order status. "
                     f"Error: {response['errors'][0]['code']}."
                 )
-            else:
-                response = cast(OrderStatusResult, response)
         return response["order"]["state"]
