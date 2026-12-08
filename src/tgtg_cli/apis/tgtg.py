@@ -12,6 +12,7 @@ from bs4 import BeautifulSoup
 from tgtg_cli.apis.base import BaseClient
 from tgtg_cli.cli.config import Config
 from tgtg_cli.cli.types import (
+    AbortOrderResult,
     AuthByEmailLoginResult,
     AuthByEmailRegistrationResult,
     AuthByRequestPinResult,
@@ -58,8 +59,9 @@ class Endpoints:
     FAVORITES = TGTG_URL + "item/v9/favorites"
     ITEM = TGTG_URL + "item/v9/{item_id}"
     ON_STARTUP = TGTG_URL + "app/v1/onStartup"
-    ORDER_CREATE = TGTG_URL + "order/v8/create/{item_id}"
+    ORDER_ABORT = TGTG_URL + "order/v8/{order_id}/abort"
     ORDER_CANCEL = TGTG_URL + "order/v8/{order_id}/cancel"
+    ORDER_CREATE = TGTG_URL + "order/v8/create/{item_id}"
     ORDER_PAY = TGTG_URL + "order/v8/{order_id}/pay"
     ORDER_STATUS = TGTG_URL + "order/v8/{order_id}"
     ORDERS_ACTIVE = TGTG_URL + "order/v8/active"
@@ -886,6 +888,25 @@ class TGTG(BaseClient):
         }
         response = self._post(
             url=Endpoints.ORDER_PAY.format(order_id=order_id),
+            json=data,
+        )
+        return response.json()
+
+    def abort_order(self, order_id: str) -> AbortOrderResult:
+        """
+        Aborts a reserved order that has not been paid yet. This releases the
+        reserved item immediately instead of waiting for the reservation to
+        expire.
+
+        Args:
+            order_id (str): ID of the order to abort.
+
+        Returns:
+            AbortOrderResult: Result of the abort request.
+        """
+        data = {"cancel_reason_id": "1"}
+        response = self._post(
+            url=Endpoints.ORDER_ABORT.format(order_id=order_id),
             json=data,
         )
         return response.json()

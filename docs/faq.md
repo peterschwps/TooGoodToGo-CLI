@@ -65,6 +65,27 @@ the polling delay at `4500ms` or higher.
 If you don't want to wait for an hour you can change your IP, e.g. by using a
 proxy.
 
+## Why does the reservation fail with `USER_BLOCKED`?
+
+Too Good To Go declined the reservation for your account. The API only returns
+the state `USER_BLOCKED` without any specific reason.
+
+This is not the same as being rate limited (see
+[How long am I blocked after being rate limited?](#how-long-am-i-blocked-after-being-rate-limited)).
+The exact cause is still unknown. One known trigger is cancelling an order that
+was already paid and ordering the same item again shortly afterwards. In that
+case the block seems to last up to an hour. Some users have also seen it
+without a previous cancellation.
+
+What you can do:
+
+- Wait about an hour and try again.
+- Try to reserve the item in the Too Good To Go app. If the app is declined
+  too, your account is (temporarily) blocked.
+- If only the CLI is declined, set `ENABLE_LOGGING = True` and share the
+  sanitized logs in
+  [issue #85](https://github.com/peterschwps/TooGoodToGo-CLI/issues/85).
+
 ## Where are my credentials and tokens stored?
 
 Session tokens, the random device profile, and logs live in the OS-native

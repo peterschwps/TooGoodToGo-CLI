@@ -11,7 +11,7 @@ TooGoodToGo-CLI is a free, open-source bot that monitors magic bags and reserves
 
 ![Demo](https://raw.githubusercontent.com/peterschwps/TooGoodToGo-CLI/main/docs/assets/demo.gif)
 
-📖 **[Read the full documentation.](https://peterschwps.com/docs/tgtg/)**
+**[Read the full documentation.](https://peterschwps.com/docs/tgtg/)**
 
 ## Features
 
@@ -52,9 +52,6 @@ Other options (pip, virtual environments) are covered in the [Installation guide
 3. Fill in the settings as described in the [Configuration guide](https://peterschwps.com/docs/tgtg/configuration/), then restart the CLI.
 4. Select **Login** and enter the 6-digit code sent to your email.
 5. Once logged in, choose **Monitor** and select the item you want to watch.
-
-> [!TIP]
-> For automatic checkout, a free virtual card from [Bunq](https://bunq.com) is recommended as it has been used in development. In general, any card that works in the app should work with the CLI. See [Credit Cards](https://peterschwps.com/docs/tgtg/credit-cards/) for more details.
 
 ## Disclaimer
 

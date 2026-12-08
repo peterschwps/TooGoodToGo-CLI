@@ -1,4 +1,5 @@
 import base64
+import contextlib
 import json
 from functools import cached_property
 from random import randint
@@ -88,6 +89,32 @@ class OrderService:
         console.info(f"Creating order for item '{item_name}'...")
         if not self._create_order(item_id=item_id, count=count):
             return False
+
+        # Complete checkout and abort the reservation if it fails, so the item
+        # isn't blocked until the reservation expires
+        order_successful = False
+        try:
+            order_successful = self._checkout_order(item_name=item_name)
+        finally:
+            if not order_successful:
+                self._abort_order()
+        return order_successful
+
+    def _checkout_order(self, item_name: str) -> bool:
+        """
+        Completes the checkout of the order stored in self._order_details,
+        including the payment process.
+
+        Args:
+            item_name (str): Displayed name of the item.
+
+        Raises:
+            ValueError: If 3DS2 is required but no token was found.
+            UnexpectedResponse: If an unhandled error occured.
+
+        Returns:
+            bool: True if the order was successful, otherwise False.
+        """
         send_notification(
             topic=self._config.settings.monitor.ntfy_topic,
             title="Item available!",
@@ -516,6 +543,17 @@ class OrderService:
             decimals=order["order_line"]["total_price"]["decimals"],
         )
         return True
+
+    def _abort_order(self) -> None:
+        """
+        Aborts the reserved (unpaid) order stored in self._order_details.
+        Errors are ignored, since the reservation expires anyway and they
+        shouldn't hide the error that caused the checkout to fail.
+        """
+        with contextlib.suppress(Exception):
+            result = self._tgtg.abort_order(order_id=self._order_details.id)
+            if result["state"] == "SUCCESS":
+                console.info("Reservation aborted.")
 
     def _get_payment_details(self) -> None:
         """
