@@ -53,9 +53,6 @@ Other options (pip, virtual environments) are covered in the [Installation guide
 4. Select **Login** and enter the 6-digit code sent to your email.
 5. Once logged in, choose **Monitor** and select the item you want to watch.
 
-> [!TIP]
-> For automatic checkout, a free virtual card from [Bunq](https://bunq.com) is recommended as it has been used in development. In general, any card that works in the app should work with the CLI. See [Credit Cards](https://peterschwps.com/docs/tgtg/credit-cards/) for more details.
-
 ## Disclaimer
 
 This project is an unofficial, independent third-party tool and is **not affiliated with, endorsed by, sponsored by, or in any way officially connected to** Too Good To Go ApS or any of its subsidiaries or affiliates.
