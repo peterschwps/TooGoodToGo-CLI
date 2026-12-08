@@ -11,7 +11,7 @@ TooGoodToGo-CLI is a free, open-source bot that monitors magic bags and reserves
 
 ![Demo](https://raw.githubusercontent.com/peterschwps/TooGoodToGo-CLI/main/docs/assets/demo.gif)
 
-📖 **[Read the full documentation.](https://peterschwps.com/docs/tgtg/)**
+**[Read the full documentation.](https://peterschwps.com/docs/tgtg/)**
 
 ## Features
 
